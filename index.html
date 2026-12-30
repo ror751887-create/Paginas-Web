@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f1f2f4">
+  <title>Enlace — mis páginas web</title>
+  <link rel="stylesheet" href="/css/stylesheet.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Enlace, inicio">
+      <span class="brand-mark" aria-hidden="true">↗</span>
+      enlace
+    </a>
+    <nav class="nav-links" aria-label="Navegación principal">
+      <a href="#sitios">Explorar</a>
+      <a href="#categorias">Categorías</a>
+      <a href="#sobre">Sobre el directorio</a>
+    </nav>
+    <span class="topbar-spacer"></span>
+    <a class="submit-link" href="#page-form">Añadir página</a>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="main-title">
+      <p class="eyebrow">Todo lo que has creado, en un solo lugar</p>
+      <h1 id="main-title">Mis páginas web, por categoría.</h1>
+      <p class="intro">Guarda aquí tus propios proyectos de tecnología, ropa, cocina y más. Elige una categoría para encontrar una página y abrirla en una pestaña nueva.</p>
+      <label class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path>
+        </svg>
+        <input id="search" type="search" placeholder="Busca una página o categoría..." autocomplete="off" aria-label="Buscar sitios">
+      </label>
+    </section>
+
+    <section id="sitios" aria-labelledby="sites-heading">
+      <div class="section-heading">
+        <h2 id="sites-heading">Mis páginas</h2>
+        <p class="result-count" id="result-count" aria-live="polite"></p>
+      </div>
+      <details class="add-page">
+        <summary id="add-page-toggle">Añadir una página web</summary>
+        <form id="page-form">
+          <label>Nombre de la página
+            <input name="name" required maxlength="60" placeholder="Ej. Mi tienda de ropa">
+          </label>
+          <label>Enlace a tu página
+            <input name="url" required placeholder="/ropa/mi-tienda.html" autocomplete="url">
+          </label>
+          <label>Categoría
+            <select name="category" required>
+              <option value="Tecnología">Tecnología</option>
+              <option value="Ropa">Ropa</option>
+              <option value="Cocina">Cocina</option>
+              <option value="Aprender">Aprender</option>
+              <option value="Creatividad">Creatividad</option>
+            </select>
+          </label>
+          <label class="description-field">Descripción
+            <input name="description" required maxlength="140" placeholder="¿De qué trata esta página?">
+          </label>
+          <button class="save-page" type="submit">Guardar página</button>
+          <p class="form-message" id="form-message" aria-live="polite"></p>
+        </form>
+      </details>
+      <nav class="categories" id="categorias" aria-label="Filtrar por categoría">
+        <button class="category" type="button" data-category="Todos" aria-pressed="true">Todos</button>
+        <button class="category" type="button" data-category="Tecnología" aria-pressed="false">💻 Tecnología</button>
+        <button class="category" type="button" data-category="Ropa" aria-pressed="false">👕 Ropa</button>
+        <button class="category" type="button" data-category="Cocina" aria-pressed="false">🍳 Cocina</button>
+        <button class="category" type="button" data-category="Aprender" aria-pressed="false">📚 Aprender</button>
+        <button class="category" type="button" data-category="Creatividad" aria-pressed="false">🎨 Creatividad</button>
+      </nav>
+      <div class="grid" id="site-grid"></div>
+    </section>
+  </main>
+
+  <footer id="sobre">Enlace · Tus páginas web, organizadas en un solo lugar.</footer>
+
+  <script src="js/app.js" defer></script>
+</body>
+</html>
